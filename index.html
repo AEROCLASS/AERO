@@ -1,8 +1,8 @@
-﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿<!DOCTYPE html>
+﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿<!DOCTYPE html>
 <html>
 <head>
     <meta charset="UTF-8">
-    <meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="robots" content="noindex, nofollow, noarchive">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <style>
         body {
@@ -13,7 +13,7 @@
     </style>
 </head>
 <body>
-  <style>
+<style>
   .aeromoney-wrapper {
     text-align: center;
     width: 100%;
@@ -95,7 +95,7 @@
     border-radius: 6px;
     margin-bottom: 15px;
   }
-  .qr-frame img { width: 100%; max-width: 300px; height: auto; display: block; margin: 0 auto }
+  .qr-frame img { width: 100%; max-width: 300px; height: auto; display: block; margin: 0 auto; }
   .address-container {
     display: flex;
     max-width: 100%;
@@ -125,13 +125,15 @@
   #btc-select:checked ~ .crypto-options .crypto-item:not(.btc-lbl),
   #eth-select:checked ~ .crypto-options .crypto-item:not(.eth-lbl),
   #ltc-select:checked ~ .crypto-options .crypto-item:not(.ltc-lbl),
-  #usdt-select:checked ~ .crypto-options .crypto-item:not(.usdt-lbl) {
+  #usdt-select:checked ~ .crypto-options .crypto-item:not(.usdt-lbl),
+  #usdc-select:checked ~ .crypto-options .crypto-item:not(.usdc-lbl) {
     display: none;
   }
   #btc-select:checked ~ .crypto-options .btc-lbl,
   #eth-select:checked ~ .crypto-options .eth-lbl,
   #ltc-select:checked ~ .crypto-options .ltc-lbl,
-  #usdt-select:checked ~ .crypto-options .usdt-lbl {
+  #usdt-select:checked ~ .crypto-options .usdt-lbl,
+  #usdc-select:checked ~ .crypto-options .usdc-lbl {
     background: #000;
     border-color: #444;
     cursor: default;
@@ -140,7 +142,8 @@
   #btc-select:checked ~ .crypto-options .btc-det,
   #eth-select:checked ~ .crypto-options .eth-det,
   #ltc-select:checked ~ .crypto-options .ltc-det,
-  #usdt-select:checked ~ .crypto-options .usdt-det {
+  #usdt-select:checked ~ .crypto-options .usdt-det,
+  #usdc-select:checked ~ .crypto-options .usdc-det {
     display: block;
   }
   .reset-menu {
@@ -154,7 +157,8 @@
     text-decoration: underline;
   }
   #btc-select:checked ~ .reset-menu, #eth-select:checked ~ .reset-menu,
-  #ltc-select:checked ~ .reset-menu, #usdt-select:checked ~ .reset-menu {
+  #ltc-select:checked ~ .reset-menu,
+#usdt-select:checked ~ .reset-menu, #usdc-select:checked ~ .reset-menu {
     display: block;
   }
 </style>
@@ -170,6 +174,7 @@
     <input type="radio" name="crypto_select" id="eth-select" class="crypto-radio">
     <input type="radio" name="crypto_select" id="ltc-select" class="crypto-radio">
     <input type="radio" name="crypto_select" id="usdt-select" class="crypto-radio">
+    <input type="radio" name="crypto_select" id="usdc-select" class="crypto-radio">
     <input type="radio" name="crypto_select" id="reset-select" class="crypto-radio" checked>
 
     <div class="menu-title">Select your payment method</div>
@@ -198,7 +203,7 @@
       <label for="eth-select" class="crypto-item eth-lbl">
         <img src="https://talkter.wordpress.com/wp-content/uploads/2026/09/eth.png" alt="ETH">
         <span class="crypto-name">Ethereum (ETH)</span>
-        <span class="crypto-net">Network: ERC-20</span>
+        <span class="crypto-net">Network: Ethereum (ERC-20)</span>
       </label>
       <div class="crypto-details eth-det">
         <div class="qr-frame">
@@ -236,14 +241,40 @@
       <label for="usdt-select" class="crypto-item usdt-lbl">
         <img src="https://talkter.wordpress.com/wp-content/uploads/2026/09/usdt.png" alt="USDT">
         <span class="crypto-name">Tether (USDT)</span>
-        <span class="crypto-net">Network: ERC-20 ⚠️</span>
+        <span class="crypto-net">Network: Tron (TRC-20)</span>
       </label>
       <div class="crypto-details usdt-det">
         <div class="qr-frame">
-          <img src="https://talkter.wordpress.com/wp-content/uploads/2026/09/usdt-qr.png" alt="USDT QR">
+          <img src="https://talkter.wordpress.com/wp-content/uploads/2026/12/usdt-tron-qr.png" alt="USDT (Tron (TRC-20)) QR">
         </div>
         <div class="address-container">
-          <button class="copy-btn" onclick="executeAeromoneyCopy('0xA70Ddf90B97Dcc9CeA91dce4deD4b5Ad22b71F13', this)" title="Copy Address" style="display: flex; align-items: center; justify-content: center; gap: 8px;">
+          <button class="copy-btn" onclick="executeAeromoneyCopy('TAWqWb9qp4Gg8XWy4qHcYM18pKp1TLrAh5', this)" title="Copy Address" style="display: flex; align-items: center; justify-content: center; gap: 8px;">
+<span>
+<img src="https://talkter.wordpress.com/wp-content/uploads/2026/09/talk-copy-icon.png" alt="Copy" style="width: 32px; height: 32px; display: block; object-fit: contain;">
+</span>
+<span>Copy Address</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <label for="reset-select" class="reset-menu">← Select a different currency</label>
+  </div>
+
+</div>
+
+      <label for="usdc-select" class="crypto-item usdc-lbl">
+        <img src="https://talkter.wordpress.com/wp-content/uploads/2026/12/usdc.png" alt="USDC">
+        <span class="crypto-name">Circle (USDC)</span>
+        <span class="crypto-net">Network: Polygon</span>
+      </label>
+      <div class="crypto-details usdc-det">
+        <div class="qr-frame">
+          <img src="https://talkter.wordpress.com/wp-content/uploads/2026/12/usdc-polygon-qr.png" alt="USDC (Polygon) QR">
+        </div>
+        <div class="address-container">
+          <button class="copy-btn" onclick="executeAeromoneyCopy('TAWqWb9qp4Gg8XWy4qHcYM18pKp1TLrAh5', this)" title="Copy Address" style="display: flex; align-items: center; justify-content: center; gap: 8px;">
 <span>
 <img src="https://talkter.wordpress.com/wp-content/uploads/2026/09/talk-copy-icon.png" alt="Copy" style="width: 32px; height: 32px; display: block; object-fit: contain;">
 </span>
